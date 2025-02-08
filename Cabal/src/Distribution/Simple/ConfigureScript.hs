@@ -200,7 +200,7 @@ runConfigureScript verbHandles cfg flags comp programDb hp = do
           ++ [("PATH", Just pathEnv)]
           ++ hcEnv
           ++ cabalFlagEnv
-      maybeHostFlag = ["--host=" ++ show (pretty hp) | hp /= buildPlatform]
+      maybeHostFlag = concat [ ["--build=" ++ show (pretty buildPlatform), "--host=" ++ show (pretty hp)] | hp /= buildPlatform ]
       args' =
         configureFile'
           : hcArgs
